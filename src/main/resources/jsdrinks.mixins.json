@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.journey.jsdrinks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BarrelBlockEntityMixin",
+    "ClimateStationAccess",
+    "ClimateStationBlockEntityMixin",
+    "ClimateStationBlockMixin",
+    "FluidComponentMixin",
+    "FluidTankMixin",
+    "GlassBottleItemMixin",
+    "JugItemMixin",
+    "MixingBowlBlockEntityMixin",
+    "PotBlockEntityMixin",
+    "SizedFluidIngredientMixin",
+    "VatBlockEntityMixin"
+  ],
+  "client": [
+    "client.BarrelScreenMixin",
+    "client.PotScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

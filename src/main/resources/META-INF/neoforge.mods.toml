@@ -44,3 +44,6 @@ description='''TFC Advanced Drinks - Tea and Coffee (and more) addon for TerraFi
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+[[mixins]]
+config = "jsdrinks.mixins.json"

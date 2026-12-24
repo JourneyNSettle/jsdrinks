@@ -1,5 +1,6 @@
 package com.journey.jsdrinks.client;
 
+import com.journey.jsdrinks.fluid.FluidSpoilageLogic;
 import com.journey.jsdrinks.registry.JSDDataComponents;
 import com.journey.jsdrinks.registry.JSDFluids;
 import net.minecraft.ChatFormatting;
@@ -9,7 +10,12 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
+import net.dries007.tfc.common.component.TFCComponents;
+import net.dries007.tfc.common.component.block.BarrelComponent;
 
 import net.dries007.tfc.client.extensions.FluidRendererExtension;
 import com.eerussianguy.firmalife.common.blockentities.FLBlockEntities;
@@ -84,6 +90,16 @@ public class JSDClientEvents {
             if (val != null && val) {
                 event.getToolTip().add(Component.translatable("tooltip.jsdrinks.burnt").withStyle(ChatFormatting.RED));
             }
+        }
+
+        final IFluidHandler handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+        if (handler != null && !handler.getFluidInTank(0).isEmpty()) {
+            FluidSpoilageLogic.addTooltip(handler.getFluidInTank(0), event.getToolTip()::add);
+            return;
+        }
+        final BarrelComponent barrel = stack.get(TFCComponents.BARREL.get());
+        if (barrel != null && !barrel.fluidContent().isEmpty()) {
+            FluidSpoilageLogic.addTooltip(barrel.fluidContent(), event.getToolTip()::add);
         }
     }
 }

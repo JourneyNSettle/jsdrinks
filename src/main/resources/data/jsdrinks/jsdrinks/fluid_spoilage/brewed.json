@@ -1,0 +1,15 @@
+{
+  "ingredient": [
+    { "fluid": "jsdrinks:coffee" },
+    { "fluid": "jsdrinks:strong_coffee" },
+    { "fluid": "jsdrinks:coffee_with_milk" },
+    { "fluid": "jsdrinks:strong_coffee_with_milk" },
+    { "fluid": "jsdrinks:white_tea" },
+    { "fluid": "jsdrinks:green_tea" },
+    { "fluid": "jsdrinks:yellow_tea" },
+    { "fluid": "jsdrinks:red_tea" },
+    { "fluid": "jsdrinks:puerh_tea" },
+    { "fluid": "jsdrinks:strong_puerh_tea" }
+  ],
+  "ticks": 240000
+}

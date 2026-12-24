@@ -1,6 +1,7 @@
 package com.journey.jsdrinks.registry;
 
 import com.journey.jsdrinks.JourneyDrinks;
+import com.journey.jsdrinks.fluid.FluidSpoilage;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +23,9 @@ public class JSDDataComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> BURNT =
             register("burnt", builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<FluidSpoilage>> FLUID_SPOILAGE =
+            register("fluid_spoilage", builder -> builder.persistent(FluidSpoilage.CODEC).networkSynchronized(FluidSpoilage.STREAM_CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(
             String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {

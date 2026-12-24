@@ -10,6 +10,9 @@ public class JSDConfig {
     public static final ModConfigSpec.IntValue COFFEE_FRUIT_REGROWTH_DAYS;
     public static final ModConfigSpec.DoubleValue TEA_FROST_KILL_TEMP;
     public static final ModConfigSpec.DoubleValue COFFEE_FROST_KILL_TEMP;
+    public static final ModConfigSpec.DoubleValue SEALED_BARREL_MODIFIER;
+    public static final ModConfigSpec.DoubleValue CELLAR_MODIFIER;
+    public static final ModConfigSpec.DoubleValue CELLAR_MAX_TEMPERATURE;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -53,6 +56,30 @@ public class JSDConfig {
                 "Default: 0.0 (cannot survive any sub-zero temperature)."
             )
             .defineInRange("coffeeFrostKillTemp", 0.0, -50.0, 10.0);
+        builder.pop();
+
+        builder.push("spoilage");
+        SEALED_BARREL_MODIFIER = builder
+            .comment(
+                "Decay speed of a spoilable fluid while the barrel holding it is sealed.",
+                "Values below 1 stretch the time still left. 0.5 doubles the remaining life.",
+                "Opening the barrel puts the speed back to normal."
+            )
+            .defineInRange("sealedBarrelModifier", 0.5, 0.05, 1.0);
+        CELLAR_MODIFIER = builder
+            .comment(
+                "Extra decay speed while a spoilable fluid sits in a working FirmaLife cellar",
+                "whose average temperature is at or below cellarMaxTemperature.",
+                "This is the TFC3 barrel-freezing coefficient (0.6): remaining life is multiplied by 1/0.6.",
+                "It stacks with the sealed-barrel coefficient, so a sealed barrel in a cold cellar uses both."
+            )
+            .defineInRange("cellarModifier", 0.6, 0.05, 1.0);
+        CELLAR_MAX_TEMPERATURE = builder
+            .comment(
+                "Average temperature (°C) at or below which the cellar bonus applies.",
+                "Matches the TFC3 cellar threshold of 0."
+            )
+            .defineInRange("cellarMaxTemperature", 0.0, -50.0, 40.0);
         builder.pop();
 
         SPEC = builder.build();

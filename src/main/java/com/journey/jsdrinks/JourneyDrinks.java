@@ -1,6 +1,7 @@
 package com.journey.jsdrinks;
 
 import com.journey.jsdrinks.client.JSDClientEvents;
+import com.journey.jsdrinks.fluid.FluidSpoilageDefinition;
 import com.journey.jsdrinks.recipe.JSDItemStackModifiers;
 import com.journey.jsdrinks.recipe.JSDRecipeSerializers;
 import com.journey.jsdrinks.recipe.JSDRecipeTypes;
@@ -25,6 +26,7 @@ public class JourneyDrinks {
         modContainer.registerConfig(ModConfig.Type.SERVER, JSDConfig.SPEC);
 
         JSDDataComponents.DATA_COMPONENTS.register(modEventBus);
+        FluidSpoilageDefinition.MANAGERS.register(modEventBus);
         JSDBlocks.BLOCKS.register(modEventBus);
         JSDItems.ITEMS.register(modEventBus);
         JSDBlockEntities.BLOCK_ENTITIES.register(modEventBus);

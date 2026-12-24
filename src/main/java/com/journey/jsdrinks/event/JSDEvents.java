@@ -2,6 +2,7 @@ package com.journey.jsdrinks.event;
 
 import static com.journey.jsdrinks.JourneyDrinks.MOD_ID;
 
+import com.journey.jsdrinks.fluid.FluidSpoilageLogic;
 import com.journey.jsdrinks.registry.JSDDataComponents;
 import com.journey.jsdrinks.registry.JSDFluids;
 import com.journey.jsdrinks.registry.JSDItems;
@@ -95,6 +96,7 @@ public class JSDEvents {
      * Cache the fluid in the vessel before drinking starts, so we can check it in Finish.
      */
     private static final ThreadLocal<Fluid> DRINKING_FLUID = new ThreadLocal<>();
+    private static final ThreadLocal<Boolean> DRINKING_ROTTEN = new ThreadLocal<>();
 
     @SubscribeEvent
     public static void onStartUsingItem(LivingEntityUseItemEvent.Start event) {
@@ -109,6 +111,7 @@ public class JSDEvents {
             FluidStack fluidStack = fluidHandler.getFluidInTank(0);
             if (!fluidStack.isEmpty()) {
                 Fluid fluid = fluidStack.getFluid();
+                DRINKING_ROTTEN.set(FluidSpoilageLogic.isRotten(fluidStack));
                 if (fluid == JSDFluids.WHITE_TEA.getSource() || fluid == JSDFluids.RED_TEA.getSource()) {
                     DRINKING_FLUID.set(fluid);
                     return;
@@ -116,11 +119,13 @@ public class JSDEvents {
             }
         }
         DRINKING_FLUID.remove();
+        DRINKING_ROTTEN.remove();
     }
 
     @SubscribeEvent
     public static void onStopUsingItem(LivingEntityUseItemEvent.Stop event) {
         DRINKING_FLUID.remove();
+        DRINKING_ROTTEN.remove();
     }
 
     @SubscribeEvent
@@ -131,9 +136,11 @@ public class JSDEvents {
         if (entity.level().isClientSide || !(entity instanceof Player player)) return;
 
         Fluid fluid = DRINKING_FLUID.get();
+        boolean rotten = Boolean.TRUE.equals(DRINKING_ROTTEN.get());
         DRINKING_FLUID.remove();
+        DRINKING_ROTTEN.remove();
 
-        if (fluid == null) return;
+        if (fluid == null || rotten) return;
 
         if (fluid == JSDFluids.WHITE_TEA.getSource()) {
             applyColdSweatEffect(player, "cold_sweat", "frigidness", 3600, 0);
