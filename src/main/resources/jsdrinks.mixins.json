@@ -19,6 +19,7 @@
   ],
   "client": [
     "client.BarrelScreenMixin",
+    "client.BlockEntityScreenAccess",
     "client.PotScreenMixin"
   ],
   "injectors": {
