@@ -44,6 +44,10 @@ public abstract class GlassBottleItemMixin {
 
     @Inject(method = "finishUsingItem", at = @At("RETURN"))
     private void jsdrinks$clearRot(ItemStack stack, Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir) {
+        final FluidStack fluid = DRINKING.get();
         DRINKING.remove();
+        if (fluid != null && entity instanceof Player player) {
+            com.journey.jsdrinks.compat.TeaColdSweat.onDrink(player, fluid);
+        }
     }
 }

@@ -21,7 +21,15 @@
     },
     {
       "type": "patchouli:text",
-      "text": "All teas are brewed in a $(thing)Pot$() with fresh water. Use 1 leaf per 500 mB, or 2 leaves per 1000 mB."
+      "text": "All teas are brewed in a $(thing)Pot$() with fresh water. Use 1 leaf per 500 mB, or 2 leaves per 1000 mB. Tea can be drunk even when full."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Effects$(): With Cold Sweat installed, $(thing)White Tea$() cools you and $(thing)Red Tea$() warms you for 3 minutes.$(br2)$(thing)Green Tea$(): Speed I for 3 minutes.$(br2)$(thing)Yellow Tea$(): Speed I and Jump Boost I for 3 minutes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Pu-erh Tea$(): Haste I for 4 minutes.$(br2)$(thing)Strong Pu-erh$(): Haste II for 5 minutes and Strength I for 3 minutes."
     }
   ],
   "read_by_default": true,
