@@ -13,6 +13,13 @@ public class JSDConfig {
     public static final ModConfigSpec.DoubleValue SEALED_BARREL_MODIFIER;
     public static final ModConfigSpec.DoubleValue CELLAR_MODIFIER;
     public static final ModConfigSpec.DoubleValue CELLAR_MAX_TEMPERATURE;
+    public static final ModConfigSpec.IntValue MIN_DEPTH;
+    public static final ModConfigSpec.DoubleValue BUCKET_COST;
+    public static final ModConfigSpec.DoubleValue REFILL_PER_TICK;
+    public static final ModConfigSpec.DoubleValue RAISE_PER_TICK;
+    public static final ModConfigSpec.IntValue CRANK_TICKS;
+    public static final ModConfigSpec.DoubleValue UNLINK_DISTANCE;
+    public static final ModConfigSpec.IntValue SCAN_INTERVAL;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -82,6 +89,38 @@ public class JSDConfig {
             .defineInRange("cellarMaxTemperature", 0.0, -50.0, 40.0);
         builder.pop();
 
+        builder.push("well");
+        MIN_DEPTH = builder
+            .comment(
+                "Blocks from the open cell under the well down to the water.",
+                "Counted from the well itself, not from a fixed world height."
+            )
+            .defineInRange("minDepth", 12, 1, 256);
+        BUCKET_COST = builder
+            .comment("How many well levels one 1000 mB costs. The level refills over time.")
+            .defineInRange("bucketCost", 0.25, 0.01, 64.0);
+        REFILL_PER_TICK = builder
+            .comment("Well levels restored each player tick, up to the shaft depth.")
+            .defineInRange("refillPerTick", 3.0, 0.0, 1000.0);
+        RAISE_PER_TICK = builder
+            .comment("Blocks the crank lifts a container each tick. Barrels rise at half this speed.")
+            .defineInRange("raisePerTick", 0.1125, 0.01, 2.0);
+        CRANK_TICKS = builder
+            .comment("Length of one crank turn, in ticks. A second click during the turn does nothing.")
+            .defineInRange("crankTicks", 20, 1, 200);
+        UNLINK_DISTANCE = builder
+            .comment("The tied container drops its link if the player walks farther than this, in blocks.")
+            .defineInRange("unlinkDistance", 8.0, 1.0, 64.0);
+        SCAN_INTERVAL = builder
+            .comment("Ticks between full shaft scans. A neighbor change also scans on the next tick.")
+            .defineInRange("scanInterval", 1200, 20, 72000);
+        builder.pop();
+
         SPEC = builder.build();
+    }
+
+    public static double unlinkDistanceSqr() {
+        double distance = UNLINK_DISTANCE.get();
+        return distance * distance;
     }
 }

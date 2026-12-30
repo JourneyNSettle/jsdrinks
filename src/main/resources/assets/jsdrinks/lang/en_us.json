@@ -79,5 +79,14 @@
   "jsdrinks.jei.tea_pile.chance_spoilage": "Chance: %s%% (Spoilage)",
   "jsdrinks.jei.tea_pile.requires_large_leaf": "Requires large leaf (hand-harvested from tree)",
   "tooltip.jsdrinks.fluid_sealed": "Sealed",
-  "tooltip.jsdrinks.fluid_cellar": "Cellar"
+  "tooltip.jsdrinks.fluid_cellar": "Cellar",
+  "block.jsdrinks.well": "Fluid Well",
+  "block.jsdrinks.well_part": "Fluid Well",
+  "block.jsdrinks.well.tooltip": "Minimum depth — %s blocks down from the well. Fresh or salt water only.",
+  "subtitles.jsdrinks.well_use": "Creaking well",
+  "subtitles.jsdrinks.well_connect": "Bucket attaches to well",
+  "block.jsdrinks.well.not_ready": "Shaft is not ready: 12 blocks down, stone bricks on the sides to a fresh or salt source. Corners can stay empty.",
+  "block.jsdrinks.well.not_container": "This container cannot hold the well's water.",
+  "block.jsdrinks.well.busy": "The well is already in use.",
+  "block.jsdrinks.well.lowered": "The container is lowered into the well. Sneak and use the well to turn the crank."
 }

@@ -1,0 +1,18 @@
+{
+  "well_use": {
+    "category": "block",
+    "subtitle": "subtitles.jsdrinks.well_use",
+    "sounds": [
+      "jsdrinks:well1",
+      "jsdrinks:well2",
+      "jsdrinks:well3"
+    ]
+  },
+  "well_connect": {
+    "category": "block",
+    "subtitle": "subtitles.jsdrinks.well_connect",
+    "sounds": [
+      "jsdrinks:well_connect"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "jsdrinks:block/well"
+    },
+    "facing=south": {
+      "model": "jsdrinks:block/well"
+    },
+    "facing=west": {
+      "model": "jsdrinks:block/well"
+    },
+    "facing=north": {
+      "model": "jsdrinks:block/well"
+    }
+  }
+}

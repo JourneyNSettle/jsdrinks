@@ -78,5 +78,14 @@
   "jsdrinks.jei.tea_pile.chance_spoilage": "Шанс: %s%% (Порча)",
   "jsdrinks.jei.tea_pile.requires_large_leaf": "Требуется крупный лист (сбор рукой с дерева)",
   "tooltip.jsdrinks.fluid_sealed": "Запечатано",
-  "tooltip.jsdrinks.fluid_cellar": "Подвал"
+  "tooltip.jsdrinks.fluid_cellar": "Подвал",
+  "block.jsdrinks.well": "Колодец",
+  "block.jsdrinks.well_part": "Колодец",
+  "block.jsdrinks.well.tooltip": "Минимальная глубина — %s блоков вниз от колодца. Только пресная или солёная вода.",
+  "subtitles.jsdrinks.well_use": "Скрип колодца",
+  "subtitles.jsdrinks.well_connect": "Ведро привязано к колодцу",
+  "block.jsdrinks.well.not_ready": "Шахта не готова: 12 блоков вниз, кирпич по бокам до источника пресной или солёной воды. Углы можно не обкладывать.",
+  "block.jsdrinks.well.not_container": "Эта ёмкость не держит воду колодца.",
+  "block.jsdrinks.well.busy": "Колодец уже занят.",
+  "block.jsdrinks.well.lowered": "Ёмкость опущена в колодец. Зажми приседание и жми ПКМ, чтобы крутить ворот."
 }

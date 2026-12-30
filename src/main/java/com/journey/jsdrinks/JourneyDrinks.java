@@ -1,6 +1,7 @@
 package com.journey.jsdrinks;
 
 import com.journey.jsdrinks.client.JSDClientEvents;
+import com.journey.jsdrinks.event.WellEvents;
 import com.journey.jsdrinks.fluid.FluidSpoilageDefinition;
 import com.journey.jsdrinks.recipe.JSDItemStackModifiers;
 import com.journey.jsdrinks.recipe.JSDRecipeSerializers;
@@ -11,6 +12,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,6 +39,9 @@ public class JourneyDrinks {
         JSDRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         JSDCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         JSDFeatures.FEATURES.register(modEventBus);
+        JSDWells.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(WellEvents::onToss);
+        NeoForge.EVENT_BUS.addListener(WellEvents::onPlayerTick);
 
         if (FMLEnvironment.dist.isClient()) {
             JSDClientEvents.init(modEventBus);

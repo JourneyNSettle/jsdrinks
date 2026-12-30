@@ -11,6 +11,7 @@
     "FluidComponentMixin",
     "FluidTankMixin",
     "GlassBottleItemMixin",
+    "HopperBlockEntityMixin",
     "JugItemMixin",
     "MixingBowlBlockEntityMixin",
     "PotBlockEntityMixin",
